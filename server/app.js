@@ -43,6 +43,7 @@ app.post('/generate-soap', async (req, res) => {
     const prompt = `
 You are a physiotherapy assistant. Rewrite the SOAP note below based on the doctor's comments.
 Use simple, clear language. Keep it concise, but keep all the details. Please match the writing style. Return ONLY a valid JSON object with keys: subjective, objective, assessment, plan.
+Make sure you don't use "they/them" for patient. Try to determine gender by previous context or information provided. Use "he/she" if available, otherwise use 'The patient or patient' instead.
 
 Doctor's comments: ${doctorComments}
 
